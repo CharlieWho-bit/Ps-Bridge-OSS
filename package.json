@@ -1,0 +1,35 @@
+{
+  "name": "ps-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Local clipboard bridge between jsDesign and Photoshop UXP",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run build",
+    "package": "npm run build && node scripts/notices.mjs && node scripts/package.mjs",
+    "preview": "node scripts/preview.mjs",
+    "benchmark": "tsx scripts/benchmark.mts"
+  },
+  "dependencies": {
+    "@kayahr/text-encoding": "2.2.0",
+    "base64-js": "1.5.1",
+    "fast-png": "8.0.0",
+    "fflate": "0.8.3",
+    "svgpath": "2.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@adobe/uxp-devtools-core": "1.2.0",
+    "@types/jsdom": "21.1.7",
+    "@types/node": "^24.0.0",
+    "acorn": "8.15.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "26.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

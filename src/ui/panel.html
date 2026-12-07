@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ps Bridge</title><style>/*PANEL_CSS*/</style></head>
+<body>
+  <div class="panel-scroll" id="panel-scroll" tabindex="0" role="region" aria-label="插件内容">
+  <div class="panel">
+    <div class="header"><span class="wordmark">Ps Bridge<span class="wordmark-dot">.</span></span><span class="host" id="host-name">即时设计</span></div>
+    <div class="selection">
+      <div class="selection-row">
+        <h1 id="selection-name">未选择图层</h1>
+        <span id="selection-count"></span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="button primary" id="copy" disabled><span class="button-inner"><svg class="button-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/></svg><span id="copy-label">复制</span></span></button>
+      <button class="button secondary" id="paste"><span class="button-inner"><svg class="button-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3H4a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 4 14h8a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 12 3h-1.5"/><rect x="5.5" y="1.5" width="5" height="3" rx="1"/></svg><span>粘贴</span></span></button>
+      <div class="options-bar">
+        <span class="options-summary" id="options-summary">自动转图</span>
+        <button class="text-button options-toggle" id="options-toggle" aria-expanded="false">选项</button>
+      </div>
+      <div class="options-drawer" id="options-drawer" style="display:none">
+        <label class="paste-options" id="smart-fallback-option"><input type="checkbox" id="smart-fallback" checked><span>复杂图层自动转图</span></label>
+        <label class="paste-options" id="paste-options" style="display:none"><input type="checkbox" id="new-artboard" checked><span>按 PS 画布新建画板</span></label>
+        <label class="paste-options" id="replace-option" style="display:none"><input type="checkbox" id="replace-existing" checked><span>原地更新原画板</span></label>
+      </div>
+      <div class="paste-fallback" id="paste-fallback" style="display:none"><textarea id="paste-input" rows="2" placeholder="按 ⌘V 粘贴" aria-label="按 ⌘V 粘贴" spellcheck="false"></textarea></div>
+      <div class="operation-actions" id="operation-actions" style="display:none"><span id="operation-elapsed" aria-live="polite"></span><button class="text-button" id="cancel-operation">取消</button></div>
+    </div>
+    <div class="receipt" id="receipt" style="display:none" aria-live="polite" aria-atomic="true">
+      <div class="receipt-top"><span class="state-marker" id="state-marker"></span><span class="receipt-title" id="receipt-title"></span></div>
+      <p id="status" style="display:none"></p>
+      <div class="progress-track" id="progress-track" style="display:none"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="receipt-detail" id="receipt-detail" style="display:none"></div>
+    </div>
+    <div class="copy-confirmation" id="copy-confirmation" style="display:none" role="region" aria-labelledby="copy-confirmation-title" tabindex="-1">
+      <h2 id="copy-confirmation-title">以下图层将转为图片</h2>
+      <div id="copy-confirmation-items" role="list"></div>
+      <button class="button primary" id="copy-confirm">确认复制</button>
+      <button class="button secondary" id="copy-cancel">取消</button>
+    </div>
+    <div class="font-resolution" id="font-resolution" style="display:none" role="region" aria-labelledby="font-title">
+      <h2 id="font-title">缺失字体</h2>
+      <p class="font-hint" id="font-hint" style="display:none"></p>
+      <div id="font-requests"></div>
+      <label class="paste-options font-remember"><input type="checkbox" id="font-remember" checked><span>记住替换</span></label>
+      <button class="button secondary" id="font-apply-suggested" style="display:none">全部采纳建议</button>
+      <button class="button primary" id="font-confirm" disabled>确认导入</button>
+      <button class="button secondary" id="font-retry">重新检查</button>
+      <button class="text-button font-cancel" id="font-cancel">取消</button>
+      <button class="text-button font-diagnose" id="font-diagnose">字体诊断</button>
+      <p class="font-hint" id="font-diagnostic-status" aria-live="polite"></p>
+      <textarea id="font-diagnostics" rows="4" readonly aria-label="字体诊断" style="display:none"></textarea>
+    </div>
+    <div class="report" id="report" style="display:none">
+      <button class="disclosure" id="report-toggle" aria-expanded="true"><span id="report-label">转换报告</span><span id="report-action">收起</span></button>
+      <div id="report-items"></div>
+    </div>
+    <div class="footer">
+      <!--JSD_DOWNLOAD-->
+      <button class="text-button" id="help-toggle" aria-expanded="false">诊断工具</button></div>
+    <!--JSD_GUIDE-->
+    <div class="help" id="help" style="display:none">
+      <button class="text-button" id="font-forget">清除字体记忆</button>
+      <button class="text-button" id="layout-diagnose">复制布局诊断</button>
+      <button class="text-button" id="operation-diagnose">复制操作诊断</button>
+      <p id="diagnostic-status" aria-live="polite"></p>
+      <textarea id="layout-diagnostics" rows="4" readonly aria-label="诊断内容" style="display:none"></textarea>
+    </div></div>
+  </div>
+  <script>/*PANEL_SCRIPT*/</script>
+</body></html>
